@@ -16,7 +16,7 @@ class _BottomnavbarscreenState extends State<Bottomnavbarscreen> {
   int _currentIndex = 2;
 
   final List<Widget> _screens = const [
-    Homescreen(),
+    HomeScreen(),
     Radarscreen(),
     Livescreen(),
     Morescreen(),
