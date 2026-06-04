@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart'; // Twitch app kholne ke liye
 import '../Widgets/Background.dart';
 
 class Livescreen extends StatefulWidget {
@@ -9,6 +10,18 @@ class Livescreen extends StatefulWidget {
 }
 
 class _LivescreenState extends State<Livescreen> {
+  // Twitch URL
+  final String _twitchUrl = "https://twitch.tv/your_channel_name";
+  // API se aane wala Thumbnail URL yahan dalna hai
+  final String _thumbnailUrl = "https://static-cdn.jtvnw.net/previews-ttv/live_user_your_channel_name-640x360.jpg";
+
+  Future<void> _launchTwitch() async {
+    final Uri url = Uri.parse(_twitchUrl);
+    if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
+      throw 'Could not launch $url';
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
@@ -22,193 +35,48 @@ class _LivescreenState extends State<Livescreen> {
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: w * 0.055),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SizedBox(height: h * 0.03),
-
-                /// top row
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Image.asset(
-                      "assets/images/logo.png",
-                      width: w * 0.30,
-                      fit: BoxFit.contain,
-                    ),
-
-                    Container(
-                      margin: EdgeInsets.only(top: h * 0.008),
-                      padding: EdgeInsets.symmetric(
-                        horizontal: w * 0.04,
-                        vertical: h * 0.003,
-                      ),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(w * 0.06),
-                        border: Border.all(
-                          color: const Color(0xFF9AF0C7),
-                          width: w * 0.0035,
-                        ),
-                        color: Colors.transparent,
-                      ),
-                      child: Row(
-                        children: [
-                          Text(
-                            "Live",
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: w * 0.05,
-                              fontWeight: FontWeight.w400,
-                            ),
-                          ),
-                          SizedBox(width: w * 0.025),
-                          Container(
-                            width: w * 0.028,
-                            height: w * 0.028,
-                            decoration: const BoxDecoration(
-                              color: Color(0xFF9AF0C7),
-                              shape: BoxShape.circle,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-
+                _buildHeader(w, h),
                 SizedBox(height: h * 0.045),
 
-                /// live video card
+                /// 🔥 PRO-LEVEL SOLUTION: Thumbnail + Play Button
                 Container(
                   width: double.infinity,
                   height: h * 0.235,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(w * 0.03),
-                    image: const DecorationImage(
-                      image: AssetImage("assets/images/livescreenimage.png"),
-                      fit: BoxFit.cover,
-                    ),
+                    color: Colors.black,
                   ),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(w * 0.03),
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          Colors.black.withOpacity(0.45),
-                          Colors.transparent,
-                          Colors.black.withOpacity(0.35),
-                        ],
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      // 1. Thumbnail Background
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(w * 0.03),
+                        child: Image.network(
+                          _thumbnailUrl,
+                          width: double.infinity,
+                          height: double.infinity,
+                          fit: BoxFit.cover,
+                          errorBuilder: (c, o, s) => const Center(child: Icon(Icons.videocam_off, color: Colors.white24)),
+                        ),
                       ),
-                    ),
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: w * 0.05,
-                        vertical: h * 0.02,
+
+                      // 2. Play Button
+                      IconButton(
+                        onPressed: _launchTwitch,
+                        icon: Icon(Icons.play_circle_fill, color: Colors.white.withOpacity(0.9), size: w * 0.15),
                       ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          /// watching badge
-                          Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: w * 0.035,
-                              vertical: h * 0.010,
-                            ),
-                            decoration: BoxDecoration(
-                              color: Colors.black.withOpacity(0.55),
-                              borderRadius:
-                              BorderRadius.circular(w * 0.03),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(
-                                  Icons.remove_red_eye_outlined,
-                                  color: const Color(0xFF8DECC1),
-                                  size: w * 0.045,
-                                ),
-                                SizedBox(width: w * 0.014),
-                                Text(
-                                  "14.2K watching",
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: w * 0.03,
-                                    fontWeight: FontWeight.w400,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
 
-                          const Spacer(),
-
-                          /// bottom controls
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              Icon(
-                                Icons.volume_up_rounded,
-                                color: Colors.white,
-                                size: w * 0.085,
-                              ),
-                              SizedBox(width: w * 0.025),
-
-                              Expanded(
-                                child: Row(
-                                  children: [
-                                    Container(
-                                      width: w * 0.22,
-                                      height: h * 0.005,
-                                      decoration: BoxDecoration(
-                                        color: const Color(0xFF2FE6E6),
-                                        borderRadius: BorderRadius.circular(20),
-                                      ),
-                                    ),
-                                    Container(
-                                      width: w * 0.09,
-                                      height: h * 0.005,
-                                      decoration: BoxDecoration(
-                                        color: Colors.white.withOpacity(0.35),
-                                        borderRadius: BorderRadius.circular(20),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-
-                              SizedBox(width: w * 0.03),
-
-                              Text(
-                                "HD 1080p",
-                                style: TextStyle(
-                                  color: Colors.white.withOpacity(0.85),
-                                  fontSize: w * 0.042,
-                                  fontWeight: FontWeight.w400,
-                                ),
-                              ),
-
-                              SizedBox(width: w * 0.04),
-
-                              Icon(
-                                Icons.fullscreen,
-                                color: Colors.white,
-                                size: w * 0.075,
-                              ),
-                            ],
-                          ),
-                        ],
+                      // 3. Watching Badge Overlay
+                      Positioned(
+                        top: h * 0.015,
+                        left: w * 0.04,
+                        child: _buildWatchingBadge(w, h),
                       ),
-                    ),
+                    ],
                   ),
-                ),
-
-                SizedBox(height: h * 0.02),
-
-                /// empty space exactly like design
-                Expanded(
-                  child: Container(),
                 ),
               ],
             ),
@@ -217,4 +85,28 @@ class _LivescreenState extends State<Livescreen> {
       ),
     );
   }
+
+  Widget _buildWatchingBadge(double w, double h) => Container(
+    padding: EdgeInsets.symmetric(horizontal: w * 0.03, vertical: h * 0.008),
+    decoration: BoxDecoration(color: Colors.black54, borderRadius: BorderRadius.circular(20)),
+    child: Row(
+      children: [
+        Icon(Icons.remove_red_eye_outlined, color: const Color(0xFF8DECC1), size: w * 0.04),
+        SizedBox(width: w * 0.015),
+        Text("14.2K watching", style: TextStyle(color: Colors.white, fontSize: w * 0.03)),
+      ],
+    ),
+  );
+
+  Widget _buildHeader(double w, double h) => Row(
+    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    children: [
+      Image.asset("assets/images/logo.png", width: w * 0.30),
+      Container(
+        padding: EdgeInsets.symmetric(horizontal: w * 0.04, vertical: h * 0.003),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(20), border: Border.all(color: const Color(0xFF9AF0C7))),
+        child: Row(children: [Text("Live", style: const TextStyle(color: Colors.white)), SizedBox(width: 5), Icon(Icons.circle, color: Color(0xFF9AF0C7), size: 8)]),
+      ),
+    ],
+  );
 }

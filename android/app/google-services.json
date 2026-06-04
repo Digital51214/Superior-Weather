@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "174428314037",
+    "project_id": "superior-weather-fc47b",
+    "storage_bucket": "superior-weather-fc47b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:174428314037:android:0b12e175f06023161f61fc",
+        "android_client_info": {
+          "package_name": "com.example.superior_weather"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDP3lbaE4WqAYCuD83F_GqAfzMuwtS1Ee4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

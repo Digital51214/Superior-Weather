@@ -1,11 +1,19 @@
 import 'package:flutter/material.dart';
 
 class NewsCardWidget extends StatelessWidget {
-  const NewsCardWidget({super.key});
+  // Future mein real news data pass karne ke liye generic map ya parameters
+  final Map<String, dynamic>? newsData;
+
+  const NewsCardWidget({super.key, this.newsData});
 
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
+
+    // Data dynamic agar pass ho to ye values use hongi, warna aapka original fallback data chalega
+    String title = newsData?['title'] ?? "Here’s what to expect from Tuesday weather forecast";
+    String time = newsData?['time'] ?? "14 minutes ago";
+    String source = newsData?['source'] ?? "WC Channel";
 
     return Container(
       width: double.infinity,
@@ -28,10 +36,10 @@ class NewsCardWidget extends StatelessWidget {
           Padding(
             padding: EdgeInsets.all(size.width * 0.04),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment :CrossAxisAlignment.start,
               children: [
                 Text(
-                  "Here’s what to expect from Tuesday weather forecast",
+                  title,
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: size.width * 0.042,
@@ -43,14 +51,14 @@ class NewsCardWidget extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      "14 minutes ago",
+                      time,
                       style: TextStyle(
                         color: Colors.white70,
                         fontSize: size.width * 0.03,
                       ),
                     ),
                     Text(
-                      "WC Channel",
+                      source,
                       style: TextStyle(
                         color: Colors.white70,
                         fontSize: size.width * 0.03,
